@@ -206,7 +206,7 @@ h1,h2,h3,h4{font-family:var(--font-d);font-weight:600;letter-spacing:-.02em;marg
 /* ---------- steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
 .step{border:1px solid var(--line);border-radius:var(--r-card);background:linear-gradient(180deg,rgba(15,15,20,.92),rgba(9,9,13,.96));padding:22px;position:relative;overflow:hidden}
-.step .ghost{position:absolute;right:10px;top:2px;font-family:var(--font-d);font-weight:700;font-size:78px;letter-spacing:-.05em;color:rgba(255,255,255,.035);pointer-events:none;line-height:1}
+.step .ghost{position:absolute;right:14px;top:10px;font-family:var(--font-d);font-weight:700;font-size:64px;letter-spacing:-.05em;color:rgba(255,255,255,.045);pointer-events:none;line-height:.9}
 .step .lbl{display:flex;align-items:center;gap:7px;font-family:var(--font-m);font-size:9.5px;letter-spacing:.16em;color:#8a919c;text-transform:uppercase}
 .step .lbl i{width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red-glow)}
 .step .ico{width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.03);display:grid;place-items:center;margin:16px 0 12px;color:#e6e9ef}
@@ -254,6 +254,9 @@ h1,h2,h3,h4{font-family:var(--font-d);font-weight:600;letter-spacing:-.02em;marg
 .loc-row.planned .live{border-color:var(--line2);color:#7b828e;background:rgba(255,255,255,.02)}
 .loc-row.planned .live i{background:#5c626c;box-shadow:none}
 .loc-row.planned .tx b{color:#9aa1ac}
+.loc-note{padding:18px;border-top:1px solid var(--line);margin-top:auto}
+.loc-note p{margin:0 0 10px;color:#8f96a1;font-size:12.5px;line-height:1.65;max-width:330px}
+.loc-l{display:flex;flex-direction:column}
 .loc-r{position:relative;display:grid;place-items:center;padding:20px;min-height:360px}
 #globe{width:100%;max-width:460px;aspect-ratio:1;cursor:grab;touch-action:pan-y}
 #globe:active{cursor:grabbing}
@@ -351,7 +354,7 @@ h1,h2,h3,h4{font-family:var(--font-d);font-weight:600;letter-spacing:-.02em;marg
 .ft-bot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0 22px;border-top:1px solid var(--line);font-size:11.5px;color:#6f7681;flex-wrap:wrap}
 .ft-bot .st{display:flex;align-items:center;gap:7px;font-family:var(--font-m);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
 .ft-bot .st i{width:5px;height:5px;border-radius:50%;background:#7b828e}
-.ft-mark{font-family:var(--font-d);font-weight:700;font-size:clamp(50px,13.5vw,190px);letter-spacing:-.045em;line-height:.8;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,59,59,.10);user-select:none;margin:0 0 -6px;padding-top:6px}
+.ft-mark{font-family:var(--font-d);font-weight:700;font-size:clamp(46px,11.4vw,168px);letter-spacing:-.05em;line-height:.86;text-align:center;user-select:none;margin:0;padding:0;color:rgba(255,59,59,.075);-webkit-mask-image:linear-gradient(180deg,#000 20%,rgba(0,0,0,.15) 100%);mask-image:linear-gradient(180deg,#000 20%,rgba(0,0,0,.15) 100%)}
 @media(max-width:1000px){.ft-in{grid-template-columns:1fr 1fr;gap:24px}.ft-brand{grid-column:1/-1}}
 @media(max-width:520px){.ft-in{grid-template-columns:1fr}}
 
@@ -631,6 +634,10 @@ h1,h2,h3,h4{font-family:var(--font-d);font-weight:600;letter-spacing:-.02em;marg
           <span class="tx"><b>Next region</b><span>To be announced</span></span>
           <span class="live"><i></i>Planned</span>
         </div>
+        <div class="loc-note">
+          <p>Everything runs from the one node while the second region is being chosen. Want to test the route from where your players are? Ask us for a test address before you order.</p>
+          <div class="mono">One node · one region · published as it is</div>
+        </div>
       </div>
       <div class="loc-r">
         <canvas id="globe" width="900" height="900" aria-label="Globe showing the VoidHost node in India"></canvas>
@@ -895,7 +902,7 @@ window.LAND=[-53.2,-72.0,-53.2,-69.6,-50.8,-74.4,-50.8,-72.0,-50.8,-69.6,-48.4,-
   if(!cv || !w.LAND) return;
   var ctx=cv.getContext('2d');
   var W=cv.width, H=cv.height, CX=W/2, CY=H/2, R=Math.min(W,H)*0.44;
-  var rot=-1.62, tilt=0.38, vel=0.0016, dragging=false, lastX=0, dragVel=0;
+  var rot=-1.05, tilt=0.36, vel=0.0014, dragging=false, lastX=0, dragVel=0;
   var NODE={lat:28.47,lon:77.5};
   function proj(lat,lon,rot,tilt){
     var la=lat*Math.PI/180, lo=(lon)*Math.PI/180 + rot;
@@ -914,7 +921,8 @@ window.LAND=[-53.2,-72.0,-53.2,-69.6,-50.8,-74.4,-50.8,-72.0,-50.8,-69.6,-48.4,-
     g.addColorStop(0.65,'rgba(14,15,22,.55)');
     g.addColorStop(1,'rgba(6,7,10,.2)');
     ctx.beginPath(); ctx.arc(CX,CY,R,0,Math.PI*2); ctx.fillStyle=g; ctx.fill();
-    ctx.beginPath(); ctx.arc(CX,CY,R,0,Math.PI*2); ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.lineWidth=1.4; ctx.stroke();
+    ctx.beginPath(); ctx.arc(CX,CY,R,0,Math.PI*2); ctx.strokeStyle='rgba(255,255,255,.09)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(CX,CY,R*1.045,0,Math.PI*2); ctx.strokeStyle='rgba(255,59,59,.07)'; ctx.lineWidth=1.4; ctx.stroke();
     /* land dots */
     for(var i=0;i<w.LAND.length;i+=2){
       var lat=w.LAND[i], lon=w.LAND[i+1];
@@ -922,8 +930,8 @@ window.LAND=[-53.2,-72.0,-53.2,-69.6,-50.8,-74.4,-50.8,-72.0,-50.8,-69.6,-48.4,-
       if(p.z<=0.02) continue;
       var px=CX+p.x*R, py=CY-p.y*R;
       var depth=p.z;
-      var r=1.05+depth*1.25;
-      var a=0.10+depth*0.62;
+      var r=1.75+depth*2.05;
+      var a=0.11+depth*0.72;
       ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2);
       ctx.fillStyle='rgba(206,214,228,'+a.toFixed(3)+')'; ctx.fill();
     }
@@ -934,21 +942,21 @@ window.LAND=[-53.2,-72.0,-53.2,-69.6,-50.8,-74.4,-50.8,-72.0,-50.8,-69.6,-48.4,-
       var t=(Date.now()%2200)/2200;
       for(var k=0;k<2;k++){
         var tt=(t+k*0.5)%1;
-        ctx.beginPath(); ctx.arc(nx,ny,3+tt*20,0,Math.PI*2);
-        ctx.strokeStyle='rgba(255,59,59,'+(0.42*(1-tt)).toFixed(3)+')'; ctx.lineWidth=1.6; ctx.stroke();
+        ctx.beginPath(); ctx.arc(nx,ny,5+tt*34,0,Math.PI*2);
+        ctx.strokeStyle='rgba(255,59,59,'+(0.4*(1-tt)).toFixed(3)+')'; ctx.lineWidth=2.4; ctx.stroke();
       }
-      ctx.beginPath(); ctx.arc(nx,ny,3.4,0,Math.PI*2); ctx.fillStyle='#ff3b3b'; ctx.fill();
-      ctx.beginPath(); ctx.arc(nx,ny,6.5,0,Math.PI*2); ctx.strokeStyle='rgba(255,59,59,.5)'; ctx.lineWidth=1.2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(nx,ny,5.6,0,Math.PI*2); ctx.fillStyle='#ff3b3b'; ctx.fill();
+      ctx.beginPath(); ctx.arc(nx,ny,10,0,Math.PI*2); ctx.strokeStyle='rgba(255,59,59,.55)'; ctx.lineWidth=2; ctx.stroke();
       /* label */
-      var lx=nx+13, ly=ny-9;
-      ctx.font='500 11px ui-monospace,SFMono-Regular,Menlo,monospace';
+      var lx=nx+20, ly=ny-16;
+      ctx.font='600 21px ui-monospace,SFMono-Regular,Menlo,monospace';
       var label='GREATER NOIDA';
       var tw=ctx.measureText(label).width;
-      ctx.fillStyle='rgba(10,10,14,.85)';
-      ctx.strokeStyle='rgba(255,59,59,.35)'; ctx.lineWidth=1;
-      roundRect(ctx,lx,ly-10,tw+14,19,4); ctx.fill(); ctx.stroke();
-      ctx.fillStyle='#ffd9d6'; ctx.fillText(label,lx+7,ly+3.5);
-      ctx.beginPath(); ctx.moveTo(nx+5,ny-3); ctx.lineTo(lx,ly); ctx.strokeStyle='rgba(255,59,59,.4)'; ctx.stroke();
+      ctx.fillStyle='rgba(10,10,14,.9)';
+      ctx.strokeStyle='rgba(255,59,59,.45)'; ctx.lineWidth=1.6;
+      roundRect(ctx,lx,ly-17,tw+22,30,6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#ffd9d6'; ctx.fillText(label,lx+11,ly+5);
+      ctx.beginPath(); ctx.moveTo(nx+8,ny-5); ctx.lineTo(lx,ly); ctx.strokeStyle='rgba(255,59,59,.45)'; ctx.lineWidth=1.6; ctx.stroke();
     }
     if(!dragging){ rot+=vel+dragVel; dragVel*=0.94; }
   }
