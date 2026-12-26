@@ -942,21 +942,21 @@ window.LAND=[-53.2,-72.0,-53.2,-69.6,-50.8,-74.4,-50.8,-72.0,-50.8,-69.6,-48.4,-
       var t=(Date.now()%2200)/2200;
       for(var k=0;k<2;k++){
         var tt=(t+k*0.5)%1;
-        ctx.beginPath(); ctx.arc(nx,ny,5+tt*34,0,Math.PI*2);
-        ctx.strokeStyle='rgba(255,59,59,'+(0.4*(1-tt)).toFixed(3)+')'; ctx.lineWidth=2.4; ctx.stroke();
+        ctx.beginPath(); ctx.arc(nx,ny,8+tt*56,0,Math.PI*2);
+        ctx.strokeStyle='rgba(255,59,59,'+(0.42*(1-tt)).toFixed(3)+')'; ctx.lineWidth=3.4; ctx.stroke();
       }
-      ctx.beginPath(); ctx.arc(nx,ny,5.6,0,Math.PI*2); ctx.fillStyle='#ff3b3b'; ctx.fill();
-      ctx.beginPath(); ctx.arc(nx,ny,10,0,Math.PI*2); ctx.strokeStyle='rgba(255,59,59,.55)'; ctx.lineWidth=2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(nx,ny,7,0,Math.PI*2); ctx.fillStyle='#ff3b3b'; ctx.fill();
+      ctx.beginPath(); ctx.arc(nx,ny,13,0,Math.PI*2); ctx.strokeStyle='rgba(255,59,59,.55)'; ctx.lineWidth=2.6; ctx.stroke();
       /* label */
-      var lx=nx+20, ly=ny-16;
-      ctx.font='600 21px ui-monospace,SFMono-Regular,Menlo,monospace';
+      var lx=nx+26, ly=ny-24;
+      ctx.font='600 34px ui-monospace,SFMono-Regular,Menlo,monospace';
       var label='GREATER NOIDA';
       var tw=ctx.measureText(label).width;
       ctx.fillStyle='rgba(10,10,14,.9)';
       ctx.strokeStyle='rgba(255,59,59,.45)'; ctx.lineWidth=1.6;
-      roundRect(ctx,lx,ly-17,tw+22,30,6); ctx.fill(); ctx.stroke();
-      ctx.fillStyle='#ffd9d6'; ctx.fillText(label,lx+11,ly+5);
-      ctx.beginPath(); ctx.moveTo(nx+8,ny-5); ctx.lineTo(lx,ly); ctx.strokeStyle='rgba(255,59,59,.45)'; ctx.lineWidth=1.6; ctx.stroke();
+      roundRect(ctx,lx,ly-26,tw+30,44,8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#ffd9d6'; ctx.fillText(label,lx+15,ly+8);
+      ctx.beginPath(); ctx.moveTo(nx+10,ny-7); ctx.lineTo(lx,ly); ctx.strokeStyle='rgba(255,59,59,.45)'; ctx.lineWidth=2; ctx.stroke();
     }
     if(!dragging){ rot+=vel+dragVel; dragVel*=0.94; }
   }
